@@ -323,8 +323,8 @@ def test_opencode_keeps_existing_jsonc(home):
 
 
 def test_atomcode_uses_its_home_folder(home):
-    def atomcode(env):
-        return [c for c in detect_clients("linux", env, lambda _: None) if c.key == "atomcode"]
+    def atomcode(env, which=lambda _: None):
+        return [c for c in detect_clients("linux", env, which) if c.key == "atomcode"]
 
     assert atomcode({}) == []
     (home / ".atomcode").mkdir()
@@ -334,6 +334,16 @@ def test_atomcode_uses_its_home_folder(home):
     assert atomcode(env) == []
     (home / "elsewhere").mkdir()
     assert atomcode(env)[0].config_path == home / "elsewhere" / "mcp.json"
+
+
+def test_atomcode_detected_by_cli_alone(home):
+    # Like OpenCode: the CLI on PATH counts even with no ~/.atomcode yet.
+    def atomcode(env):
+        return [c for c in detect_clients("linux", env, lambda n: "/bin/atomcode" if n == "atomcode" else None)
+                if c.key == "atomcode"]
+
+    found = atomcode({})
+    assert found[0].config_path == home / ".atomcode" / "mcp.json"
 
 
 # --- Blender -----------------------------------------------------------------

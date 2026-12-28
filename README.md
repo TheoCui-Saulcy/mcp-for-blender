@@ -595,7 +595,7 @@ Add this to `~/.atomcode/mcp.json` (or `$ATOMCODE_HOME/mcp.json`), or to `.mcp.j
 ```json
 {
   "mcpServers": {
-    "blender-mcp": {
+    "blender": {
       "command": "uvx",
       "args": ["mcp-for-blender"],
       "env": {
@@ -607,7 +607,13 @@ Add this to `~/.atomcode/mcp.json` (or `$ATOMCODE_HOME/mcp.json`), or to `.mcp.j
 }
 ```
 
-Restart AtomCode or run `/mcp reload`. A server from a project's `.mcp.json` only starts after `/mcp trust`.
+Or add it with the AtomCode CLI:
+
+```bash
+atomcode mcp add --global blender -- uvx mcp-for-blender
+```
+
+An open session picks up the change with `/mcp reload`; otherwise restart AtomCode. A server from a project's `.mcp.json` only starts after `/mcp trust`.
 
 ---
 
