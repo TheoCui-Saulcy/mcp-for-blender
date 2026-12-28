@@ -143,6 +143,7 @@ def _antigravity_config() -> Path | None:
 
 
 def _atomcode_home(env) -> Path:
+    """AtomCode's user tree, where its mcp.json lives. ATOMCODE_HOME relocates it."""
     home = env.get("ATOMCODE_HOME")
     return Path(home) if home else Path.home() / ".atomcode"
 
@@ -224,8 +225,9 @@ def detect_clients(platform: str | None = None, env=None, which=shutil.which) ->
             restart_hint="Restart Antigravity.",
         ))
 
+    atomcode_cli = which("atomcode")
     atomcode_home = _atomcode_home(env)
-    if atomcode_home.is_dir():
+    if atomcode_cli or atomcode_home.is_dir():
         clients.append(Client(
             "atomcode", "AtomCode", "json", atomcode_home / "mcp.json",
             restart_hint="Restart AtomCode, or run /mcp reload in an open session.",
